@@ -1,0 +1,40 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:api.anthropic.com)",
+      "Bash(cp \"/Users/rudolphmusngi/.claude/projects/-Users-rudolphmusngi-Documents-jurdle/42ba7dd6-05f8-4188-9c95-738b8438aa1a/tool-results/webfetch-1779885766453-ezrllo.bin\" /tmp/jurdle_design.gz)",
+      "Read(//private/tmp/**)",
+      "Bash(gunzip -f jurdle_design.gz)",
+      "Bash(ls -la jurdle_design*)",
+      "Read(//tmp/**)",
+      "Bash(xxd /tmp/jurdle_design)",
+      "Bash(mkdir -p /Users/rudolphmusngi/Documents/jurdle/fonts /Users/rudolphmusngi/Documents/jurdle/assets)",
+      "Bash(cp /tmp/jurdle_extracted/jurdle/project/fonts/GTWalsheimPro-Black.ttf /Users/rudolphmusngi/Documents/jurdle/fonts/)",
+      "Bash(cp /tmp/jurdle_extracted/jurdle/project/fonts/GTWalsheimPro-Bold.ttf /Users/rudolphmusngi/Documents/jurdle/fonts/)",
+      "Bash(cp /tmp/jurdle_extracted/jurdle/project/assets/app-icon-orange.png /Users/rudolphmusngi/Documents/jurdle/assets/)",
+      "Bash(cp /tmp/jurdle_extracted/jurdle/project/assets/logo-brand.png /Users/rudolphmusngi/Documents/jurdle/assets/)",
+      "Bash(npx serve *)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:3000/index.html)",
+      "Bash(npx serve@14 . --listen 3000 --no-clipboard)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:60384/)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:60384/tokens.css)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:60384/assets/logo-brand.png)",
+      "Bash(curl -s http://localhost:60384/index.html)",
+      "Bash(curl -s http://localhost:60384/jurdle.jsx)",
+      "Bash(curl -s \"http://localhost:60384/index.html\")",
+      "Bash(curl -v \"http://localhost:60384/index.html\")",
+      "Bash(curl -sL \"http://localhost:60384/\")",
+      "Bash(curl -sL \"http://localhost:60384/jurdle.jsx\")",
+      "Bash(curl -sL \"http://localhost:60384/tokens.css\")",
+      "Bash(curl -sL \"http://localhost:60384/assets/logo-brand.png\")",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:3000/)",
+      "Bash(open *)",
+      "Bash(gh auth *)",
+      "Bash(git --version)",
+      "Bash(brew install *)",
+      "Bash(git init *)",
+      "Bash(git add *)",
+      "Bash(git commit -m ' *)"
+    ]
+  }
+}

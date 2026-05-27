@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Jurdle · Responsive Viewer</title>
+  <link rel="stylesheet" href="tokens.css" />
+  <link rel="icon" type="image/png" href="assets/app-icon-orange.png" />
+  <style>
+    body { margin: 0; background: #ECE8DF; font-family: var(--font-sans); min-height: 100vh; }
+
+    .stage {
+      min-height: 100vh;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 32px 32px 64px;
+      box-sizing: border-box;
+    }
+    .stage.is-desktop { padding: 24px 24px 40px; }
+    .stage.is-fluid   { padding: 0; }
+
+    .device {
+      background: var(--bg-app);
+      border-radius: 24px;
+      box-shadow:
+        0 1px 0 rgba(255,255,255,0.5) inset,
+        0 20px 60px rgba(31,31,31,0.16),
+        0 2px 8px rgba(31,31,31,0.06);
+      overflow: hidden;
+      position: relative;
+      display: flex; flex-direction: column;
+      transition: width .35s cubic-bezier(.2,.8,.2,1), height .35s cubic-bezier(.2,.8,.2,1), border-radius .25s;
+    }
+    .device.is-fluid { border-radius: 0; box-shadow: none; width: 100% !important; height: 100vh !important; }
+    .device iframe { display: block; border: 0; background: var(--bg-app); flex: 1 1 auto; width: 100%; }
+
+    /* phone chrome */
+    .chrome-phone {
+      flex: 0 0 auto; height: 44px;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 22px;
+      font: 700 14px/1 var(--font-sans); color: #1F1F1F;
+      background: var(--bg-app);
+    }
+    .chrome-phone .icons { display: inline-flex; align-items: center; gap: 5px; }
+
+    /* tablet chrome */
+    .chrome-tablet {
+      flex: 0 0 auto; height: 30px;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 24px;
+      font: 700 12px/1 var(--font-sans); color: #1F1F1F;
+      background: var(--bg-app);
+    }
+
+    /* desktop chrome */
+    .chrome-desktop {
+      flex: 0 0 auto; height: 36px;
+      display: flex; align-items: center; gap: 8px;
+      padding: 0 14px;
+      background: linear-gradient(180deg, #FAFAFA, #F1F1F1);
+      border-bottom: 1px solid #E5E5E5;
+    }
+    .chrome-desktop .dot { width: 11px; height: 11px; border-radius: 999px; background: #E5E5E5; }
+    .chrome-desktop .dot.r { background: #FF6058; }
+    .chrome-desktop .dot.y { background: #FEBC2E; }
+    .chrome-desktop .dot.g { background: #28C840; }
+    .chrome-desktop .url {
+      margin-left: 14px; flex: 0 1 420px; height: 22px;
+      background: #fff; border: 1px solid #E5E5E5; border-radius: 6px;
+      padding: 0 10px;
+      display: inline-flex; align-items: center;
+      font: 500 11px/1 var(--font-sans); color: #595959;
+    }
+    .chrome-desktop .url::before { content: "🔒"; font-size: 10px; margin-right: 6px; opacity: 0.55; }
+
+    /* floating size badge */
+    .size-tag {
+      position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%);
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 8px 16px;
+      background: rgba(31,31,31,0.92); color: #fff;
+      border-radius: 999px;
+      font: 700 12px/1 var(--font-sans); letter-spacing: 0.04em;
+      box-shadow: 0 12px 32px rgba(31,31,31,0.18);
+      z-index: 5; pointer-events: none;
+    }
+    .size-tag .dim { font: 500 12px/1 var(--font-mono); opacity: 0.7; letter-spacing: 0; }
+    .size-tag.hidden { display: none; }
+  </style>
+
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel" src="tweaks-panel.jsx"></script>
+  <script type="text/babel" data-presets="react">
+    const useTweaks_    = window.useTweaks;
+    const TweaksPanel_  = window.TweaksPanel;
+    const TweakSection_ = window.TweakSection;
+    const TweakRadio_   = window.TweakRadio;
+    const TweakToggle_  = window.TweakToggle;
+
+    const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+      "breakpoint": "fluid",
+      "showChrome": true,
+      "showSizeTag": true
+    }/*EDITMODE-END*/;
+
+    const BP = {
+      mobile:  { w: 390,  h: 844,  label: "Mobile",  chrome: "phone"   },
+      tablet:  { w: 820,  h: 1100, label: "Tablet",  chrome: "tablet"  },
+      desktop: { w: 1280, h: 860,  label: "Desktop", chrome: "desktop" },
+      fluid:   { w: null, h: null, label: "Fluid",   chrome: null      },
+    };
+
+    function PhoneChrome() {
+      return (
+        <div className="chrome-phone">
+          <span>9:41</span>
+          <span className="icons">
+            <svg width="17" height="11" viewBox="0 0 17 11" fill="#1F1F1F">
+              <rect x="0" y="7" width="3" height="4" rx="0.5"/>
+              <rect x="4.3" y="5" width="3" height="6" rx="0.5"/>
+              <rect x="8.6" y="3" width="3" height="8" rx="0.5"/>
+              <rect x="12.9" y="1" width="3" height="10" rx="0.5"/>
+            </svg>
+            <svg width="15" height="11" viewBox="0 0 15 11" fill="none">
+              <path d="M1 4.5 Q7.5 -1 14 4.5" stroke="#1F1F1F" strokeWidth="1.4" strokeLinecap="round"/>
+              <path d="M3.5 7 Q7.5 3 11.5 7" stroke="#1F1F1F" strokeWidth="1.4" strokeLinecap="round"/>
+              <circle cx="7.5" cy="9" r="1.1" fill="#1F1F1F"/>
+            </svg>
+            <svg width="25" height="11" viewBox="0 0 25 11" fill="none">
+              <rect x="0.5" y="0.5" width="21" height="10" rx="2.5" stroke="#1F1F1F" opacity="0.45"/>
+              <rect x="2" y="2" width="18" height="7" rx="1.2" fill="#1F1F1F"/>
+              <rect x="22.5" y="3.5" width="1.5" height="4" rx="0.4" fill="#1F1F1F" opacity="0.45"/>
+            </svg>
+          </span>
+        </div>
+      );
+    }
+
+    function TabletChrome() {
+      return (
+        <div className="chrome-tablet">
+          <span>9:41</span>
+          <span style={{display:"inline-flex",alignItems:"center",gap:6,fontSize:11}}>
+            <span>5G</span>
+            <svg width="16" height="9" viewBox="0 0 16 9" fill="none">
+              <rect x="0.5" y="0.5" width="13" height="8" rx="1.5" stroke="#1F1F1F"/>
+              <rect x="2" y="2" width="10" height="5" rx="0.5" fill="#1F1F1F"/>
+              <rect x="14.5" y="3" width="1" height="3" rx="0.3" fill="#1F1F1F"/>
+            </svg>
+          </span>
+        </div>
+      );
+    }
+
+    function DesktopChrome({ url }) {
+      return (
+        <div className="chrome-desktop">
+          <span className="dot r"></span>
+          <span className="dot y"></span>
+          <span className="dot g"></span>
+          <span className="url">{url}</span>
+        </div>
+      );
+    }
+
+    function App() {
+      const [t, setTweak] = useTweaks_(TWEAK_DEFAULTS);
+      const bp = BP[t.breakpoint] || BP.fluid;
+      const isFluid = t.breakpoint === "fluid";
+
+      const deviceStyle = isFluid ? {} : { width: bp.w + "px", height: bp.h + "px" };
+      const stageClass = "stage" + (isFluid ? " is-fluid" : t.breakpoint === "desktop" ? " is-desktop" : "");
+      const deviceClass = "device is-" + t.breakpoint + (isFluid ? " is-fluid" : "");
+
+      return (
+        <>
+          <div className={stageClass}>
+            <div className={deviceClass} style={deviceStyle}>
+              {t.showChrome && !isFluid && bp.chrome === "phone"   && <PhoneChrome />}
+              {t.showChrome && !isFluid && bp.chrome === "tablet"  && <TabletChrome />}
+              {t.showChrome && !isFluid && bp.chrome === "desktop" && (
+                <DesktopChrome url="jurafuchs.de/jurdle · #31 · Wed, May 13, 2026" />
+              )}
+              <iframe
+                key={t.breakpoint}
+                src="index.html"
+                title="Jurdle"
+                style={{ height: isFluid ? "100vh" : (bp.h - (t.showChrome ? (bp.chrome === "phone" ? 44 : bp.chrome === "tablet" ? 30 : 36) : 0)) + "px" }}
+              />
+            </div>
+          </div>
+
+          {t.showSizeTag && !isFluid && (
+            <div className="size-tag">
+              <span>{bp.label}</span>
+              <span className="dim">{bp.w} × {bp.h}</span>
+            </div>
+          )}
+
+          <TweaksPanel_ title="Jurdle · Responsive">
+            <TweakSection_ label="Breakpoint" />
+            <TweakRadio_
+              label="Viewport"
+              value={t.breakpoint}
+              options={["mobile", "tablet", "desktop", "fluid"]}
+              onChange={(v) => setTweak("breakpoint", v)}
+            />
+            <TweakSection_ label="Frame" />
+            <TweakToggle_
+              label="Device chrome"
+              value={t.showChrome}
+              onChange={(v) => setTweak("showChrome", v)}
+            />
+            <TweakToggle_
+              label="Size badge"
+              value={t.showSizeTag}
+              onChange={(v) => setTweak("showSizeTag", v)}
+            />
+          </TweaksPanel_>
+        </>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+  </script>
+</body>
+</html>

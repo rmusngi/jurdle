@@ -1,0 +1,132 @@
+/* =====================================================================
+ * Jurafuchs — Design Tokens
+ * ===================================================================== */
+
+@font-face {
+  font-family: "GT Walsheim Pro";
+  src: url("./fonts/GTWalsheimPro-Bold.ttf") format("truetype");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "GT Walsheim Pro";
+  src: url("./fonts/GTWalsheimPro-Black.ttf") format("truetype");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Brand / Orange */
+  --jf-orange-500: #F5A453;
+  --jf-orange-600: #F09165;
+  --jf-orange-700: #EF7355;
+  --jf-red-500:    #E94757;
+  --jf-red-700:    #B61626;
+  --jf-orange-gradient: linear-gradient(180deg, #F5A453 0%, #E94757 100%);
+  --jf-orange-gradient-h: linear-gradient(90deg, #F5A453 0%, #E94757 100%);
+  --jf-orange-50:  #FEF7F1;
+  --jf-orange-100: #FDEADA;
+
+  /* Greens */
+  --jf-green-500:  #00C866;
+  --jf-green-400:  #01CBA8;
+  --jf-green-gradient: linear-gradient(180deg, #01CBA8 0%, #00C866 100%);
+  --jf-green-50:   #EBFFF5;
+  --jf-green-100:  #DFF5F2;
+  --jf-green-ink:  #1C5868;
+
+  /* Neutrals */
+  --jf-white:     #FFFFFF;
+  --jf-off-white: #FDFDFD;
+  --jf-grey-50:   #FAFAFA;
+  --jf-grey-100:  #F4F4F4;
+  --jf-grey-200:  #EBEBEB;
+  --jf-grey-300:  #D9D9D9;
+  --jf-grey-400:  #BEBEBE;
+  --jf-grey-500:  #7E7E7E;
+  --jf-grey-600:  #595959;
+  --jf-grey-700:  #4A4A4A;
+  --jf-grey-800:  #2E2E2E;
+  --jf-grey-900:  #1F1F1F;
+  --jf-ink-999:   #111111;
+
+  /* Accents */
+  --jf-purple-500: #9747FF;
+  --jf-blue-500:   #1E88CE;
+  --jf-cyan-500:   #06B5ED;
+  --jf-yellow-500: #FFD447;
+
+  /* Semantic */
+  --fg-1: var(--jf-grey-900);
+  --fg-2: var(--jf-grey-800);
+  --fg-3: var(--jf-grey-600);
+  --fg-4: var(--jf-grey-500);
+  --fg-muted: var(--jf-grey-400);
+  --fg-on-brand: var(--jf-white);
+
+  --bg-app:         var(--jf-off-white);
+  --bg-canvas:      var(--jf-white);
+  --bg-sunken:      var(--jf-grey-100);
+  --bg-tint-orange: var(--jf-orange-50);
+  --bg-tint-green:  var(--jf-green-50);
+
+  --border-1: var(--jf-grey-200);
+  --border-2: var(--jf-grey-300);
+  --border-strong: var(--jf-grey-900);
+
+  --success: var(--jf-green-500);
+  --danger:  var(--jf-red-500);
+  --warning: var(--jf-yellow-500);
+  --info:    var(--jf-blue-500);
+
+  /* Radii */
+  --r-xs:   4px;
+  --r-sm:   6px;
+  --r-md:   10px;
+  --r-lg:   12px;
+  --r-xl:   16px;
+  --r-2xl:  20px;
+  --r-pill: 999px;
+
+  /* Shadows */
+  --shadow-xs:  0 1px 0 rgba(143,143,143,0.04);
+  --shadow-sm:  0 2px 6px rgba(143,143,143,0.08);
+  --shadow-md:  0 6px 20px rgba(143,143,143,0.10);
+  --shadow-lg:  0 14px 40px rgba(143,143,143,0.14);
+  --shadow-pop: 0 18px 50px rgba(233,71,87,0.18);
+
+  /* Spacing (4pt base) */
+  --s-0: 0;     --s-1: 4px;  --s-2: 8px;  --s-3: 12px;
+  --s-4: 16px;  --s-5: 20px; --s-6: 24px; --s-7: 32px;
+  --s-8: 40px;  --s-9: 48px; --s-10: 64px;
+
+  /* Type scale */
+  --font-sans: "GT Walsheim Pro", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "Noto Sans Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --t-display-xl-size: 72px;  --t-display-xl-weight: 700; --t-display-xl-lh: 1.05;
+  --t-display-lg-size: 56px;  --t-display-lg-weight: 700; --t-display-lg-lh: 1.05;
+  --t-display-size:    45px;  --t-display-weight:    700; --t-display-lh:    1.10;
+
+  --t-h1-size: 32px;  --t-h1-weight: 700; --t-h1-lh: 1.15;
+  --t-h2-size: 25px;  --t-h2-weight: 700; --t-h2-lh: 1.20;
+  --t-h3-size: 22px;  --t-h3-weight: 700; --t-h3-lh: 1.25;
+  --t-h4-size: 19px;  --t-h4-weight: 700; --t-h4-lh: 1.30;
+
+  --t-body-lg-size: 17px; --t-body-lg-weight: 500; --t-body-lg-lh: 1.5;
+  --t-body-size:    15px; --t-body-weight:    500; --t-body-lh:    1.5;
+  --t-body-sm-size: 13px; --t-body-sm-weight: 500; --t-body-sm-lh: 1.45;
+  --t-caption-size: 11px; --t-caption-weight: 500; --t-caption-lh: 1.4;
+
+  --t-btn-size: 16px; --t-btn-weight: 700; --t-btn-lh: 1.5;
+}
+
+html, body {
+  font-family: var(--font-sans);
+  color: var(--fg-1);
+  background: var(--bg-app);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}

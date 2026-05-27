@@ -1,0 +1,9 @@
+{
+  "name": "jurdle",
+  "version": "1.0.0",
+  "description": "Jurdle — daily legal game by Jurafuchs",
+  "scripts": {
+    "dev": "npx serve . --listen 3000 --no-clipboard",
+    "start": "npx serve . --listen 3000 --no-clipboard"
+  }
+}
